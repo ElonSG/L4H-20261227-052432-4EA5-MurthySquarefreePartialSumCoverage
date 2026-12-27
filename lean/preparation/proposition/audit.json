@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty state has length zero. The state after the first update contains precisely one.",
+      "clause": "start",
+      "conclusion": "The first admissible term is one because one is squarefree and it is the least positive natural.",
+      "definitions": "The prefix begins with the empty list at index zero and stores the selected values in reverse chronological order.",
+      "dependencies": "The recursion on the natural index and the empty-list sum determine the needed initial state.",
+      "hypotheses": "At index zero no positive integer has been used and the sum of previous terms is zero.",
+      "nonvacuity": "The first transition is realized by choosing one in the empty state, as in the printed data.",
+      "quantifiers": "For each natural index, the state is taken immediately before the choice at that index.",
+      "scope_and_credit": "Line twelve fixes the zero offset. Line two begins with one and line five supplies the rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the initial empty state the least member is one. Once seven is inadmissible after six choices, eight is the next least unused admissible value.",
+      "clause": "minimum",
+      "conclusion": "The selected value is admissible and is no greater than any other admissible value at the same step.",
+      "definitions": "The natural infimum of the admissible set is its least element when the set is nonempty.",
+      "dependencies": "The pinned Mathlib results Nat.sInf_mem and Nat.sInf_le apply to this nonempty set of naturals.",
+      "hypotheses": "The explicit lower bound of one excludes zero and corresponds to the original positive-integer domain.",
+      "nonvacuity": "For any finite prefix choose a prime above the prefix sum plus its maximum, and subtract the prefix sum.",
+      "quantifiers": "At each index the candidate variable runs over the positive naturals satisfying the other two tests.",
+      "scope_and_credit": "Line five specifies smallest positive integer. The large prime argument ensures the rule can continue indefinitely.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero membership is false for every candidate. At index one the chosen value one is excluded.",
+      "clause": "unused",
+      "conclusion": "The selected list entries are pairwise distinct by induction on the number of updates.",
+      "definitions": "The list stores exactly the terms with smaller indices. Reversal preserves membership.",
+      "dependencies": "The recursive update adds only the newly selected value and preserves the previous list as its tail.",
+      "hypotheses": "No previous term can be selected again, even when adding that term would give a squarefree sum.",
+      "nonvacuity": "An integer greater than the largest list entry is absent regardless of how the previous terms were ordered.",
+      "quantifiers": "The nonmembership condition is tested against every entry in the finite state for that index.",
+      "scope_and_credit": "Line five says the chosen integer is not already in the sequence, meaning the earlier terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One passes the initial test. The sum twenty-eight fails because it is divisible by four.",
+      "clause": "sum",
+      "conclusion": "The single new prefix has exactly the prefix sum plus the candidate and must be squarefree.",
+      "definitions": "Mathlib squarefree for a positive natural excludes divisibility by the square of any integer at least two.",
+      "dependencies": "Reversing the list preserves its natural sum. The pinned Mathlib squarefree definition on naturals yields the divisibility test.",
+      "hypotheses": "All prefixes that existed before the append remain squarefree by the induction invariant.",
+      "nonvacuity": "A sufficiently large prime as new total always satisfies the squarefree condition for a suitable candidate.",
+      "quantifiers": "At each step the new sum is the sum of the entire preceding finite state plus the candidate.",
+      "scope_and_credit": "Line five requires every partial sum to be squarefree. The one-step test gives that condition by induction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first update the old state is empty. At the second update only one previous value needs to be excluded.",
+      "clause": "update",
+      "conclusion": "The new state represents one more term and its list sum is the previous sum plus the chosen term.",
+      "definitions": "The latest value is consed onto the reversed prefix. The source sequence order is given by successive choices.",
+      "dependencies": "List cons preserves earlier entries. List sum and membership do not depend on which end is used for insertion.",
+      "hypotheses": "The update uses the constructed least admissible term for the old state and retains every old value.",
+      "nonvacuity": "Since candidates exist at every step, the recursion genuinely extends the prefix at every natural index.",
+      "quantifiers": "For each natural index the successor state adds exactly one selected value to the previous state.",
+      "scope_and_credit": "Line five gives repeated least-unused selection. Line nine implements append in chronological order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the term is one. The next index uses a state in which one is already present.",
+      "clause": "term",
+      "conclusion": "At index n the output is the chronological term a of n, even though the stored prefix is reversed.",
+      "definitions": "The term at an index is the next admissible value computed from the prefix before that index.",
+      "dependencies": "The term uses the same next-value definition as the prefix recursion, so the two transitions coincide.",
+      "hypotheses": "The prefix before index n contains exactly n choices by its recursive definition.",
+      "nonvacuity": "The repeated rule gives a uniquely determined value at each index by the least-element characterization.",
+      "quantifiers": "The output function assigns a natural value to every natural index starting at zero.",
+      "scope_and_credit": "Lines two and five give initial values and the defining rule. Line twelve gives the zero offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the claim. The value one qualifies and occurs at the first step.",
+      "clause": "positive",
+      "conclusion": "The proposition asks whether the range of the entire sequence contains every positive integer.",
+      "definitions": "The lower bound of one picks out exactly the positive mathematical integers within the Lean naturals.",
+      "dependencies": "Only the recursively fixed term function and the ordinary natural order enter this quantification.",
+      "hypotheses": "There is no upper bound on k and no condition on k beyond positivity.",
+      "nonvacuity": "Values such as seven can be absent from the beginning and still qualify for the global question.",
+      "quantifiers": "The claim quantifies over each natural k at least one, independently of the choice of witness index.",
+      "scope_and_credit": "Line six explicitly asks about every positive integer. The first archive attributes the question to Murthy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer one has witness zero. Seven has witness nine. The printed table alone misses seventy-one.",
+      "clause": "occurs",
+      "conclusion": "The witness formulation states surjectivity onto positive naturals with no uniform bound on waiting time.",
+      "definitions": "Occurrence is equality of the term at the witness index to the requested integer.",
+      "dependencies": "The semantics use the same recurrence and indexing checked in the previous clauses. No arbitrary list is chosen.",
+      "hypotheses": "The least unused construction makes an occurrence unique if it exists, while existence is the requested condition.",
+      "nonvacuity": "The extended table witnesses coverage through one thousand and one and does not quantify over larger values.",
+      "quantifiers": "For each target integer a witness index may depend on the target and ranges over all natural numbers.",
+      "scope_and_credit": "The existential witness formalizes the occurrence question posed at line six and makes the domain explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9da9ed68e73844774d863f23f88ab499fdc9b05c8d99b18678746320cc1cade9",
+  "repository": "lean4human/L4H-20261227-052432-4EA5-MurthySquarefreePartialSumCoverage",
+  "reviewer_operation": "site-review--R5oFkoEbuI4AVAixcM4UCQOdnXCxlFsee3_D-I4RJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first six clauses audit zero-based recursion, positivity, nonmembership, least-element choice and the precisely one new squarefree partial sum at each step. The last two clauses cover the unrestricted positive value and its existential index. The candidate set is nonempty by the prime construction, so the natural least element faithfully encodes the source. This is a comparison of the assigned Lean source and fixed edition with the two matching digests.",
+  "source_digest": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9",
+  "target_id": "proposition"
+}

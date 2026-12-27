@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)",
+      "id": "start",
+      "lean_fragment": "| 0 => []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest positive integer",
+      "id": "minimum",
+      "lean_fragment": "sInf {k : ℕ | 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not already in the sequence",
+      "id": "unused",
+      "lean_fragment": "k ∉ xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every partial sum is squarefree",
+      "id": "sum",
+      "lean_fragment": "Squarefree (xs.sum + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in the sequence",
+      "id": "update",
+      "lean_fragment": "murthyNext xs :: xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is",
+      "id": "term",
+      "lean_fragment": "murthyNext (murthyPrefix n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive integer",
+      "id": "positive",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "occur in the sequence",
+      "id": "occurs",
+      "lean_fragment": "∃ n : ℕ, murthyTerm n = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44d215071923c5caf09373dcded4d583275ffe15",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether every positive integer occurs under the least unused choice with squarefree partial sums.",
+      "credit": "Amarnath Murthy posed this question in June 2003. David Wasserman extended the list and Michael De Vlieger later supplied a longer table and a program.",
+      "motivation": "Seven has to wait while eight, nine and thirteen go first. Seventy-one misses the printed list by a single step. Can some positive integer wait forever?",
+      "statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, does every positive integer $k$ occur as $a(n)$ for some $n\\ge0$?",
+      "title": "Does Murthy’s sequence with squarefree partial sums contain every positive integer?"
+    },
+    "zh": {
+      "contribution": "判断每步选使部分和无平方因子的最小未用正整数，能否取遍正整数。",
+      "credit": "Amarnath Murthy 于 2003 年 6 月提出这个问题。David Wasserman 扩充了原表，Michael De Vlieger 后来提供了更长的数表和程序。",
+      "motivation": "八、九和十三都排到了七的前面。七十一只差一步就能进入原表。会不会有个正整数永远等不到？",
+      "statement": "Murthy 每步选使部分和无平方因子的最小未用正整数。是否每个正整数 $k$ 都能在某个下标 $n\\ge0$ 处作为 $a(n)$ 出现？",
+      "title": "Murthy 的部分和无平方因子数列能取遍正整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-052432-4EA5-MurthySquarefreePartialSumCoverage",
+  "review_scope": {
+    "boundary_cases": "The first term at index zero is eligible. The value zero is outside the question. A witness index may be arbitrarily large.",
+    "correspondence": {
+      "conclusion": "Every positive integer occurs at some nonnegative index.",
+      "correspondence": "The empty list has sum zero. One is squarefree and is the first choice. At each step, choose a prime above the previous sum plus the maximum of the previous terms, using zero for an empty maximum. Subtracting the sum yields a positive unused candidate with prime new total. The infimum thus selects the least admissible number. The prefix at each length retains all earlier entries. Prepending leaves the tests of membership and sum unchanged by the reversed order. Every previous partial sum is fixed when the new term is added. Existence of an index is required for each positive value individually. Neither a bound on waiting time nor an additional constant is supplied.",
+      "definitions": "Indices begin at zero. Values are positive integers. A list stores the previous terms in reverse order. The squarefree condition applies to the sum including the candidate. There is no monotonicity requirement.",
+      "hypotheses": "Call a positive integer squarefree if no $d^2$ with integer $d\\ge 2$ divides it. For each $n=0,1,2,\\ldots$ put\n$$s_n=\\sum_{0\\le i<n}a(i),\\qquad s_0=0.$$\nTake $a(n)$ to be the least positive integer $k$ absent from $a(0),\\ldots,a(n-1)$ for which $s_n+k$ is squarefree. Thus $a(0)=1$. Only the new partial sum needs to be tested. A prime larger than $s_n$ plus the largest previous term gives an eligible choice by subtracting $s_n$, with the previous maximum taken as zero for an empty list.",
+      "reviewer": "site-review--R5oFkoEbuI4AVAixcM4UCQOdnXCxlFsee3_D-I4RJg",
+      "scope": "The first term at index zero is eligible. The value zero is outside the question. A witness index may be arbitrarily large.",
+      "source_statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, does every positive integer $k$ occur as $a(n)$ for some $n\\ge0$?"
+    },
+    "dependencies": "Natural numbers, finite lists, addition, membership, recursion, squarefree numbers, existence of arbitrarily large primes, infimum of a nonempty set of natural numbers and greatest elements.",
+    "domains": "Indices begin at zero. Values are positive integers. A list stores the previous terms in reverse order. The squarefree condition applies to the sum including the candidate. There is no monotonicity requirement.",
+    "nonvacuity": "The first six values occur immediately, but seven occurs at index nine. A decision is needed for every positive integer, including those beyond the attachment.",
+    "preparer": "site-publication-44d215071923c5caf09373dcded4d583275ffe15",
+    "reviewer": "site-review--R5oFkoEbuI4AVAixcM4UCQOdnXCxlFsee3_D-I4RJg",
+    "source_sha256": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9",
+    "target_digest": "6e4900a412507d99296705c61f40e82394fa9db68f02daf532a9858b30120802"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "Amarnath Murthy, OEIS A084693, revision thirteen, lines five and six, the squarefree sum rule and coverage question.",
+    "path": "README.md",
+    "prior_credit": "Amarnath Murthy posed this question in June 2003. David Wasserman extended the list and Michael De Vlieger later supplied a longer table and a program.",
+    "revision": "44d215071923c5caf09373dcded4d583275ffe15",
+    "sha256": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9"
+  },
+  "source_digest": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9",
+  "sources": {
+    "README.md": {
+      "sha256": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Squarefree\nimport Mathlib.Order.Lattice.Nat\n\nnoncomputable def murthyNext (xs : List ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ k ∉ xs ∧ Squarefree (xs.sum + k)}\n\nnoncomputable def murthyPrefix : ℕ → List ℕ\n  | 0 => []\n  | n + 1 =>\n    let xs := murthyPrefix n\n    murthyNext xs :: xs\n\nnoncomputable def murthyTerm (n : ℕ) : ℕ :=\n  murthyNext (murthyPrefix n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∃ n : ℕ, murthyTerm n = k\n",
+    "state": "preparing",
+    "target_digest": "6e4900a412507d99296705c61f40e82394fa9db68f02daf532a9858b30120802"
+  },
+  "target_id": "proposition"
+}
