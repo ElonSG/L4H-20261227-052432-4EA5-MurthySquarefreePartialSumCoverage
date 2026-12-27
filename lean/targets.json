@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-052432-4EA5-MurthySquarefreePartialSumCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6e4900a412507d99296705c61f40e82394fa9db68f02daf532a9858b30120802",
+      "source": {
+        "revision": "44d215071923c5caf09373dcded4d583275ffe15",
+        "path": "README.md",
+        "sha256": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9",
+        "authors": [
+          "Amarnath Murthy"
+        ],
+        "locator": "Amarnath Murthy, OEIS A084693, revision thirteen, lines five and six, the squarefree sum rule and coverage question.",
+        "prior_credit": "Amarnath Murthy posed this question in June 2003. David Wasserman extended the list and Michael De Vlieger later supplied a longer table and a program."
+      },
+      "reading": {
+        "en": {
+          "statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, does every positive integer $k$ occur as $a(n)$ for some $n\\ge0$?",
+          "title": "Does Murthy’s sequence with squarefree partial sums contain every positive integer?",
+          "value": "Decide whether every positive integer occurs under the least unused choice with squarefree partial sums."
+        },
+        "zh": {
+          "statement": "Murthy 每步选使部分和无平方因子的最小未用正整数。是否每个正整数 $k$ 都能在某个下标 $n\\ge0$ 处作为 $a(n)$ 出现？",
+          "title": "Murthy 的部分和无平方因子数列能取遍正整数吗？",
+          "value": "判断每步选使部分和无平方因子的最小未用正整数，能否取遍正整数。"
+        }
+      }
+    }
+  }
 }
