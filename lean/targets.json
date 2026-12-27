@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6e4900a412507d99296705c61f40e82394fa9db68f02daf532a9858b30120802",
-      "source": {
-        "revision": "44d215071923c5caf09373dcded4d583275ffe15",
-        "path": "README.md",
-        "sha256": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9",
-        "authors": [
-          "Amarnath Murthy"
-        ],
-        "locator": "Amarnath Murthy, OEIS A084693, revision thirteen, lines five and six, the squarefree sum rule and coverage question.",
-        "prior_credit": "Amarnath Murthy posed this question in June 2003. David Wasserman extended the list and Michael De Vlieger later supplied a longer table and a program."
-      },
       "reading": {
         "en": {
           "statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, does every positive integer $k$ occur as $a(n)$ for some $n\\ge0$?",
@@ -35,7 +23,43 @@
           "title": "Murthy 的部分和无平方因子数列能取遍正整数吗？",
           "value": "判断每步选使部分和无平方因子的最小未用正整数，能否取遍正整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first term at index zero is eligible. The value zero is outside the question. A witness index may be arbitrarily large.",
+        "correspondence": {
+          "conclusion": "Every positive integer occurs at some nonnegative index.",
+          "correspondence": "The empty list has sum zero. One is squarefree and is the first choice. At each step, choose a prime above the previous sum plus the maximum of the previous terms, using zero for an empty maximum. Subtracting the sum yields a positive unused candidate with prime new total. The infimum thus selects the least admissible number. The prefix at each length retains all earlier entries. Prepending leaves the tests of membership and sum unchanged by the reversed order. Every previous partial sum is fixed when the new term is added. Existence of an index is required for each positive value individually. Neither a bound on waiting time nor an additional constant is supplied.",
+          "definitions": "Indices begin at zero. Values are positive integers. A list stores the previous terms in reverse order. The squarefree condition applies to the sum including the candidate. There is no monotonicity requirement.",
+          "hypotheses": "Call a positive integer squarefree if no $d^2$ with integer $d\\ge 2$ divides it. For each $n=0,1,2,\\ldots$ put\n$$s_n=\\sum_{0\\le i<n}a(i),\\qquad s_0=0.$$\nTake $a(n)$ to be the least positive integer $k$ absent from $a(0),\\ldots,a(n-1)$ for which $s_n+k$ is squarefree. Thus $a(0)=1$. Only the new partial sum needs to be tested. A prime larger than $s_n$ plus the largest previous term gives an eligible choice by subtracting $s_n$, with the previous maximum taken as zero for an empty list.",
+          "reviewer": "site-review--R5oFkoEbuI4AVAixcM4UCQOdnXCxlFsee3_D-I4RJg",
+          "scope": "The first term at index zero is eligible. The value zero is outside the question. A witness index may be arbitrarily large.",
+          "source_statement": "In Murthy’s sequence of least unused positive integers with squarefree partial sums, does every positive integer $k$ occur as $a(n)$ for some $n\\ge0$?"
+        },
+        "dependencies": "Natural numbers, finite lists, addition, membership, recursion, squarefree numbers, existence of arbitrarily large primes, infimum of a nonempty set of natural numbers and greatest elements.",
+        "domains": "Indices begin at zero. Values are positive integers. A list stores the previous terms in reverse order. The squarefree condition applies to the sum including the candidate. There is no monotonicity requirement.",
+        "evidence": {
+          "audit_sha256": "7b8b7e0edb60538a89bc61567c2d826ae45a9bcad53dafabf461a6450570d636",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9da9ed68e73844774d863f23f88ab499fdc9b05c8d99b18678746320cc1cade9"
+        },
+        "nonvacuity": "The first six values occur immediately, but seven occurs at index nine. A decision is needed for every positive integer, including those beyond the attachment.",
+        "preparer": "site-publication-44d215071923c5caf09373dcded4d583275ffe15",
+        "reviewer": "site-review--R5oFkoEbuI4AVAixcM4UCQOdnXCxlFsee3_D-I4RJg",
+        "source_sha256": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9",
+        "target_digest": "6e4900a412507d99296705c61f40e82394fa9db68f02daf532a9858b30120802"
+      },
+      "source": {
+        "authors": [
+          "Amarnath Murthy"
+        ],
+        "locator": "Amarnath Murthy, OEIS A084693, revision thirteen, lines five and six, the squarefree sum rule and coverage question.",
+        "path": "README.md",
+        "prior_credit": "Amarnath Murthy posed this question in June 2003. David Wasserman extended the list and Michael De Vlieger later supplied a longer table and a program.",
+        "revision": "44d215071923c5caf09373dcded4d583275ffe15",
+        "sha256": "51e04ab99ac68941fa980c77dc3a6d7b540eb70d7e78b5ae33bada84ba7fb0a9"
+      },
+      "state": "ready",
+      "target_digest": "6e4900a412507d99296705c61f40e82394fa9db68f02daf532a9858b30120802"
     }
   }
 }
